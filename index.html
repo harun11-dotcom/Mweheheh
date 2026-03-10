@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Digital Love Letter</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#ffd6e7;
+text-align:center;
+padding-top:40px;
+}
+
+/* container */
+
+.container{
+background:white;
+padding:20px;
+border-radius:20px;
+width:320px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* password display */
+
+#display{
+font-size:22px;
+letter-spacing:10px;
+margin:10px;
+}
+
+/* keypad buttons */
+
+button{
+width:60px;
+height:60px;
+margin:5px;
+border:none;
+border-radius:50%;
+background:#ff8fb3;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+/* menu */
+
+.menu{
+display:none;
+}
+
+.icon{
+font-size:50px;
+margin:20px;
+cursor:pointer;
+}
+
+/* pages */
+
+.page{
+display:none;
+}
+
+.back{
+margin-top:20px;
+padding:10px 20px;
+background:#ff8fb3;
+border:none;
+color:white;
+border-radius:10px;
+width:auto;
+height:auto;
+cursor:pointer;
+}
+
+/* images */
+
+img{
+margin:10px 0;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+
+<div class="container" id="lock">
+
+<h2>Unlock your special gift 💗</h2>
+
+<div id="display">____</div>
+
+<div>
+
+<button onclick="press(1)">1</button>
+<button onclick="press(2)">2</button>
+<button onclick="press(3)">3</button><br>
+
+<button onclick="press(4)">4</button>
+<button onclick="press(5)">5</button>
+<button onclick="press(6)">6</button><br>
+
+<button onclick="press(7)">7</button>
+<button onclick="press(8)">8</button>
+<button onclick="press(9)">9</button><br>
+
+<button onclick="clearCode()">C</button>
+<button onclick="press(0)">0</button>
+<button onclick="check()">OK</button>
+
+</div>
+
+</div>
+
+<!-- MAIN MENU -->
+
+<div class="container menu" id="menu">
+
+<h2>Main Menu 💖</h2>
+
+<div class="icon" onclick="openPage('message')">💌</div>
+<div></div>
+
+<div class="icon" onclick="openPage('music')">🎵</div>
+<div></div>
+
+<div class="icon" onclick="openPage('photo')">📷</div>
+<div></div>
+
+<div class="icon" onclick="openPage('video')">🎬</div>
+<div></div>
+
+</div>
+
+<!-- MESSAGE PAGE -->
+
+<div class="container page" id="message">
+
+<h2>My Message</h2>
+
+<p>
+I choose you. And I'll choose you over and over.  
+Without pause, without doubt, in a heartbeat.  
+I'll keep choosing you.
+</p>
+
+<p>
+I love you, always. 💗
+</p>
+
+<button class="back" onclick="back()">Back</button>
+
+</div>
+
+<!-- MUSIC PAGE -->
+
+<div class="container page" id="music">
+
+<h2>🎵</h2>
+
+<p>Song 1</p>
+<audio controls>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<br><br>
+
+<p>Song 2</p>
+<audio controls>
+<source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<br><br>
+
+<button class="back" onclick="back()">Back</button>
+
+</div>
+
+<!-- PHOTO PAGE -->
+
+<div class="container page" id="photo">
+
+<h2>📷</h2>
+
+<img src="photo.jpg" width="200"><br>
+<img src="photo1.jpg" width="200"><br>
+<img src="photo2.jpg" width="200"><br>
+<img src="photo3.jpg" width="200"><br>
+<img src="photo4.jpg" width="200">
+
+<p>I love my time with you 💕</p>
+
+<button class="back" onclick="back()">Back</button>
+
+</div>
+
+<!-- VIDEO PAGE -->
+
+<div class="container page" id="video">
+
+<h2>🎬 (special vid)</h2>
+
+<video width="250" controls>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<p>Every moment with you is my favorite 💖</p>
+
+<button class="back" onclick="back()">Back</button>
+
+</div>
+
+<script>
+
+let code="";
+let correct="2605";
+
+function press(num){
+if(code.length<4){
+code+=num;
+document.getElementById("display").innerText=code;
+}
+}
+
+function clearCode(){
+code="";
+document.getElementById("display").innerText="____";
+}
+
+function check(){
+
+if(code===correct){
+
+document.getElementById("lock").style.display="none";
+document.getElementById("menu").style.display="block";
+
+}else{
+
+alert("Wrong code 💔");
+clearCode();
+
+}
+
+}
+
+function openPage(page){
+
+document.getElementById("menu").style.display="none";
+document.getElementById(page).style.display="block";
+
+}
+
+function back(){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.style.display="none";
+});
+
+document.getElementById("menu").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
